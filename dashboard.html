@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<h1>My To-Do</h1>
+
+<input id="task-input" placeholder="New Task">
+<button onclick="handleAdd()">Add</button>
+
+<ul id="todo-list"></ul>
+
+<button onclick="logoutUser()">Logout</button>
+
+<script type="module">
+import { loadTodos, addTodo } from "./js/app.js";
+import { logout } from "./js/auth.js";
+import { supabase } from "./js/supabase.js";
+
+const checkUser = async () => {
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) {
+    window.location.href = "index.html";
+  }
+};
+
+window.handleAdd = () => {
+  const task = document.getElementById("task-input").value;
+  if (task) addTodo(task);
+};
+
+window.logoutUser = logout;
+
+checkUser();
+loadTodos();
+</script>
+
+</body>
+</html>
